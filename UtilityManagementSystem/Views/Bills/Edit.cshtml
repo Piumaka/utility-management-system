@@ -1,0 +1,238 @@
+﻿@model Bill
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Bill</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            color: #a7f3d0;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+            .form-control:focus {
+                border-color: #10b981;
+            }
+
+            .form-control option {
+                color: black;
+                background: white;
+            }
+
+        .text-danger {
+            color: #fca5a5;
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-update {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .btn-back {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            margin-left: 10px;
+        }
+
+        .bill-info {
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            color: #d1fae5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Edit Bill</h2>
+
+        <div class="bill-info">
+            Bill ID: <strong>@Model.BillId</strong>
+        </div>
+
+        <form asp-action="Edit" method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="BillId" />
+
+            <div class="form-group">
+
+                <label asp-for="MeterId">
+                    Meter
+                </label>
+
+                <select asp-for="MeterId" class="form-control">
+
+                    @foreach (var meter in ViewBag.Meters)
+                    {
+                        <option value="@meter.MeterId">
+                            @meter.MeterId - @meter.Customer.FullName
+                        </option>
+                    }
+
+                </select>
+
+                <span asp-validation-for="MeterId"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="BillingMonth">
+                    Billing Month
+                </label>
+
+                <input asp-for="BillingMonth"
+                       class="form-control" />
+
+                <span asp-validation-for="BillingMonth"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="TotalUnits">
+                    Total Units
+                </label>
+
+                <input asp-for="TotalUnits"
+                       class="form-control"
+                       type="number"
+                       step="0.01" />
+
+                <span asp-validation-for="TotalUnits"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="Amount">
+                    Amount
+                </label>
+
+                <input asp-for="Amount"
+                       class="form-control"
+                       type="number"
+                       step="0.01" />
+
+                <span asp-validation-for="Amount"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label asp-for="Status">
+                    Status
+                </label>
+
+                <select asp-for="Status"
+                        class="form-control">
+
+                    <option value="UNPAID">
+                        UNPAID
+                    </option>
+
+                    <option value="PAID">
+                        PAID
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="Status"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-update">
+                Update
+            </button>
+
+            <a href="@Url.Action("Index", "Bills")"
+               class="btn btn-back">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
